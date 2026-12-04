@@ -1,0 +1,837 @@
+@import "tailwindcss";
+
+/*
+ * HLD design tokens. Source of truth: design/tokens.md (Paper "Theme UI", final).
+ * Names match tokens.md exactly. Layers:
+ *   1. ramps + brand colours (fixed),
+ *   2. semantic + state tokens (what components use) with light values, remapped to the
+ *      --color-dark-* values under prefers-color-scheme: dark and inside .scheme-dark (Night sections).
+ * Gain/loss TEXT uses the 600 step (state tokens); the 500 step is for chart lines, fills and icons only.
+ */
+@theme static {
+  --color-*: initial;
+
+  /* 1.3 Brand */
+  --color-ink: #0e1016;
+  --color-paper: #ffffff;
+  --color-night: #151826;
+  --color-indigo: #4b3bf5;
+
+  /* 1.4 Ramps: --color-{ramp}-{step} */
+  --color-indigo-50: #eeecff;
+  --color-indigo-100: #ddd9ff;
+  --color-indigo-200: #bdb5ff;
+  --color-indigo-300: #9a8eff;
+  --color-indigo-400: #7466fa;
+  --color-indigo-500: #4b3bf5;
+  --color-indigo-600: #3a2bd9;
+  --color-indigo-700: #2d20b5;
+  --color-indigo-800: #221889;
+  --color-indigo-900: #171060;
+  --color-neutral-50: #f5f5f8;
+  --color-neutral-100: #ecedf2;
+  --color-neutral-200: #e3e4ea;
+  --color-neutral-300: #cfd1da;
+  --color-neutral-400: #8b8e9c;
+  --color-neutral-500: #6b6f7e;
+  --color-neutral-600: #5b5f6e;
+  --color-neutral-700: #2a2d3a;
+  --color-neutral-800: #151826;
+  --color-neutral-900: #0e1016;
+  --color-gain-50: #e3f5ea;
+  --color-gain-100: #c6ebd4;
+  --color-gain-200: #94d8b0;
+  --color-gain-300: #5cc289;
+  --color-gain-400: #2fa868;
+  --color-gain-500: #0a8a4a;
+  --color-gain-600: #087540;
+  --color-gain-700: #065f34;
+  --color-gain-800: #054a29;
+  --color-gain-900: #03341d;
+  --color-loss-50: #fde8e8;
+  --color-loss-100: #fad0d1;
+  --color-loss-200: #f4a3a5;
+  --color-loss-300: #ec7276;
+  --color-loss-400: #e24c51;
+  --color-loss-500: #d93a3f;
+  --color-loss-600: #b92f34;
+  --color-loss-700: #96252a;
+  --color-loss-800: #721c20;
+  --color-loss-900: #4e1316;
+  --color-coach-50: #e4f1ff;
+  --color-coach-100: #c9e3ff;
+  --color-coach-200: #94c7ff;
+  --color-coach-300: #5faaff;
+  --color-coach-400: #3a9aff;
+  --color-coach-500: #1f8fff;
+  --color-coach-600: #0f74d9;
+  --color-coach-700: #0b5bad;
+  --color-coach-800: #08437f;
+  --color-coach-900: #052c54;
+  --color-league-50: #feebe1;
+  --color-league-100: #fdd4bf;
+  --color-league-200: #fbae86;
+  --color-league-300: #f8894f;
+  --color-league-400: #f5732e;
+  --color-league-500: #f2601f;
+  --color-league-600: #d14a10;
+  --color-league-700: #b03c0b;
+  --color-league-800: #8a2e09;
+  --color-league-900: #5c1f06;
+  --color-journal-50: #f6e6fb;
+  --color-journal-100: #edccf6;
+  --color-journal-200: #dc9bec;
+  --color-journal-300: #cc6be2;
+  --color-journal-400: #be52d9;
+  --color-journal-500: #b03fd1;
+  --color-journal-600: #9a33b4;
+  --color-journal-700: #7f2894;
+  --color-journal-800: #5f1e73;
+  --color-journal-900: #3f144d;
+
+  /* 1.1 + 1.2 Semantic and state tokens (light values; dark mapping below) */
+  --color-text-primary: #0e1016;
+  --color-text-secondary: #5b5f6e;
+  --color-text-muted: #8b8e9c;
+  --color-text-inverse: #ffffff;
+  --color-text-link: #4b3bf5;
+  --color-surface-page: #ffffff;
+  --color-surface-sunken: #f5f5f8;
+  --color-surface-raised: #ffffff;
+  --color-surface-overlay: #ffffff;
+  --color-surface-modal: #ffffff;
+  --color-border-subtle: #e3e4ea;
+  --color-border-strong: #cfd1da;
+  --color-accent-primary: #4b3bf5;
+  --color-accent-primary-hover: #3a2bd9;
+  --color-accent-primary-subtle: #eeecff;
+  --color-focus-ring: #4b3bf5;
+  --color-state-gain-text: #087540;
+  --color-state-gain-bg: #e3f5ea;
+  --color-state-loss-text: #b92f34;
+  --color-state-loss-bg: #fde8e8;
+  --color-state-neutral-text: #5b5f6e;
+  --color-state-neutral-bg: #f5f5f8;
+  --color-state-pending-text: #4b3bf5;
+  --color-state-pending-bg: #eeecff;
+  --color-state-delayed-text: #5b5f6e;
+  --color-state-delayed-bg: #ecedf2;
+
+  /* 1.7-1.10 Type: sizes carry their line height, tracking and weight */
+  --text-*: initial;
+  --leading-number-s: 16px;
+  --leading-caption: 18px;
+  --leading-label: 20px;
+  --leading-body: 24px;
+  --leading-h4: 24px;
+  --leading-body-l: 28px;
+  --leading-h3: 28px;
+  --leading-h2: 34px;
+  --leading-h1: 48px;
+  --leading-number-xl: 52px;
+  --leading-display: 68px;
+  --tracking-display: -0.035em;
+  --tracking-number: -0.03em;
+  --tracking-h1: -0.025em;
+  --tracking-h2: -0.015em;
+  --tracking-h3: -0.01em;
+  --tracking-normal: 0em;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --text-caption: 13px;
+  --text-caption--line-height: var(--leading-caption);
+  --text-number-s: 13px;
+  --text-number-s--line-height: var(--leading-number-s);
+  --text-label: 14px;
+  --text-label--line-height: var(--leading-label);
+  --text-body: 16px;
+  --text-body--line-height: var(--leading-body);
+  --text-number: 16px;
+  --text-number--line-height: var(--leading-body);
+  --text-body-l: 18px;
+  --text-body-l--line-height: var(--leading-body-l);
+  --text-h4: 18px;
+  --text-h4--line-height: var(--leading-h4);
+  --text-h4--font-weight: 700;
+  --text-h3: 22px;
+  --text-h3--line-height: var(--leading-h3);
+  --text-h3--letter-spacing: var(--tracking-h3);
+  --text-h3--font-weight: 700;
+  --text-h2: 28px;
+  --text-h2--line-height: var(--leading-h2);
+  --text-h2--letter-spacing: var(--tracking-h2);
+  --text-h2--font-weight: 700;
+  --text-h1: 44px;
+  --text-h1--line-height: var(--leading-h1);
+  --text-h1--letter-spacing: var(--tracking-h1);
+  --text-h1--font-weight: 800;
+  --text-number-xl: 48px;
+  --text-number-xl--line-height: var(--leading-number-xl);
+  --text-number-xl--letter-spacing: var(--tracking-number);
+  --text-number-xl--font-weight: 800;
+  --text-display: 64px;
+  --text-display--line-height: var(--leading-display);
+  --text-display--letter-spacing: var(--tracking-display);
+  --text-display--font-weight: 800;
+
+  /* 1.12 Radii (+ tile / phone from the component specs) */
+  --radius-*: initial;
+  --radius-chip: 8px;
+  --radius-input: 14px;
+  --radius-row: 16px;
+  --radius-tile: 18px;
+  --radius-toast: 20px;
+  --radius-card: 24px;
+  --radius-card-lg: 28px;
+  --radius-panel: 32px;
+  --radius-phone: 44px;
+  --radius-phone-screen: 37px;
+  --radius-pill: 999px;
+
+  /* 1.11 Spacing: Tailwind's scale stays 4px x n (p-6 = 24px). The named --spacing-4..96 tokens live in
+     :root, because inside @theme they would redefine p-4 etc. */
+  --spacing: 4px;
+
+  /* 1.13-1.15 */
+  --opacity-disabled: 45%;
+  --breakpoint-tablet: 600px;
+  --breakpoint-desktop: 1024px;
+  --breakpoint-wide: 1440px;
+  --container-ticket: 420px;
+  --container-sheet: 480px;
+  --container-text: 680px;
+  --container-content: 1248px;
+
+  /* 1.16 Shadows (light). Dark mode swaps them for 1px hairlines below. */
+  --shadow-*: initial;
+  --shadow-card: 0 1px 2px rgba(14, 16, 22, 0.06), 0 8px 24px rgba(14, 16, 22, 0.08);
+  --shadow-hover: 0 2px 4px rgba(14, 16, 22, 0.08), 0 18px 40px rgba(14, 16, 22, 0.14);
+  --shadow-float: 0 12px 32px rgba(14, 16, 22, 0.16), 0 0 0 1px rgba(14, 16, 22, 0.08);
+  --shadow-modal: 0 24px 64px rgba(14, 16, 22, 0.24), 0 0 0 1px rgba(14, 16, 22, 0.06);
+  --shadow-brand: 0 2px 4px rgba(52, 36, 214, 0.2), 0 24px 60px rgba(52, 36, 214, 0.35);
+  --shadow-device: 0 2px 4px rgba(14, 16, 22, 0.12), 0 24px 48px rgba(14, 16, 22, 0.22);
+  --shadow-glass: 0 1px 2px rgba(52, 36, 214, 0.08), 0 24px 60px rgba(52, 36, 214, 0.18);
+
+  /* Motion */
+  --ease-*: initial;
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+:root {
+  /* 1.1 + 1.2 Dark values */
+  --color-dark-text-primary: #f5f5f8;
+  --color-dark-text-secondary: #b4b7c5;
+  --color-dark-text-muted: #8b8e9c;
+  --color-dark-text-inverse: #0e1016;
+  --color-dark-text-link: #a99fff;
+  --color-dark-surface-page: #0e1016;
+  --color-dark-surface-sunken: #0a0b10;
+  --color-dark-surface-raised: #151826;
+  --color-dark-surface-overlay: #1f2334;
+  --color-dark-surface-modal: #262a3a;
+  --color-dark-border-subtle: #262a3a;
+  --color-dark-border-strong: #3a3f55;
+  --color-dark-accent-primary: #6a5bff;
+  --color-dark-accent-primary-hover: #7d70ff;
+  --color-dark-accent-primary-subtle: #24215a;
+  --color-dark-focus-ring: #a99fff;
+  --color-dark-state-gain-text: #4ed38e;
+  --color-dark-state-gain-bg: #0f3324;
+  --color-dark-state-loss-text: #ff7a7e;
+  --color-dark-state-loss-bg: #3a1719;
+  --color-dark-state-neutral-text: #b4b7c5;
+  --color-dark-state-neutral-bg: #1f2334;
+  --color-dark-state-pending-text: #a99fff;
+  --color-dark-state-pending-bg: #24215a;
+  --color-dark-state-delayed-text: #b4b7c5;
+  --color-dark-state-delayed-bg: #262a3a;
+
+  /* 1.5 Gradient stops */
+  --color-gradient-hold-start: #6a5bff;
+  --color-gradient-hold-end: #3424d6;
+  --color-gradient-tide-start: #4b3bf5;
+  --color-gradient-tide-end: #1f8fff;
+  --color-gradient-ember-start: #ff8a4c;
+  --color-gradient-ember-end: #f2601f;
+  --color-gradient-orchid-start: #c65be6;
+  --color-gradient-orchid-end: #7c5cff;
+  --color-gradient-icon-start: #262a40;
+  --color-gradient-icon-end: #0e1016;
+  --color-gradient-dawn-violet: #cbc3ff;
+  --color-gradient-dawn-sky: #cde5ff;
+
+  /* 1.11 Spacing tokens */
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-48: 48px;
+  --spacing-64: 64px;
+  --spacing-96: 96px;
+
+  /* Motion durations */
+  --dur-press: 120ms;
+  --dur-quick: 240ms;
+  --dur-base: 400ms;
+  --dur-text: 700ms;
+  --dur-count: 900ms;
+  --stagger: 60ms;
+  --rise: 24px;
+
+  /* Gradients (tokens.md "Gradients", round 3). Interpolated in oklab; buttons never use them. */
+  --grad-hold: linear-gradient(in oklab 150deg, #6a5bff 0%, #4b3bf5 45%, #3424d6 100%);
+  --grad-tide: linear-gradient(in oklab 120deg, #4b3bf5 0%, #3b6bff 50%, #1f8fff 100%);
+  --grad-ember: linear-gradient(in oklab 135deg, #ff8a4c 0%, #f2601f 100%);
+  --grad-orchid: linear-gradient(in oklab 140deg, #c65be6 0%, #7c5cff 100%);
+  --grad-edge: linear-gradient(in oklab 135deg, #8e80ff 0%, #4b3bf5 40%, #1f8fff 100%);
+
+  /* Backgrounds: image layers only; each class sets its own solid base colour as the fallback. */
+  --bg-dawn:
+    radial-gradient(ellipse 60% 70% at 82% 18% in oklab, #cbc3ff 0%, #cbc3ff00 100%),
+    radial-gradient(ellipse 50% 60% at 96% 92% in oklab, #cde5ff 0%, #cde5ff00 100%),
+    radial-gradient(ellipse 60% 60% at 50% 115% in oklab, #e9e5ff 0%, #e9e5ff00 100%);
+  --bg-aurora:
+    radial-gradient(ellipse 55% 70% at 75% 15% in oklab, #6a5bff8c 0%, #6a5bff00 100%),
+    radial-gradient(ellipse 45% 60% at 15% 95% in oklab, #1f8fff52 0%, #1f8fff00 100%),
+    radial-gradient(ellipse 40% 50% at 95% 90% in oklab, #c65be638 0%, #c65be600 100%);
+  --bg-indigo-mesh:
+    radial-gradient(ellipse 50% 60% at 85% 15% in oklab, #8e80ff 0%, #8e80ff00 100%),
+    radial-gradient(ellipse 45% 55% at 100% 100% in oklab, #2f8fff 0%, #2f8fff00 100%),
+    radial-gradient(ellipse 55% 60% at 0% 100% in oklab, #2a1fa8 0%, #2a1fa800 100%);
+  --grid-line: rgba(75, 59, 245, 0.06);
+  --grid-size: 48px;
+
+  /* Glows (static, always behind) and chart fills */
+  --glow-halo: radial-gradient(ellipse 50% 50% at 50% 50% in oklab, #4b3bf573 0%, #4b3bf500 100%);
+  --glow-halo-night: radial-gradient(ellipse 50% 50% at 50% 50% in oklab, #6a5bff99 0%, #6a5bff00 100%);
+  --fill-gain: linear-gradient(180deg, rgba(10, 138, 74, 0.24) 0%, rgba(10, 138, 74, 0) 100%);
+  --fill-loss: linear-gradient(180deg, rgba(217, 58, 63, 0.22) 0%, rgba(217, 58, 63, 0) 100%);
+
+  /* Layout (tokens.md 4): margin 20 / 40 / 96, section padding 48 / 64 / 96 */
+  --section-y: 48px;
+  --gutter: 20px;
+  --nav-rest: 80%;
+  --nav-scrolled: 64%;
+  color-scheme: light dark;
+}
+@media (min-width: 600px) {
+  :root {
+    --section-y: 64px;
+    --gutter: 40px;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --grid-size: 56px;
+    --section-y: 96px;
+    --gutter: 96px;
+  }
+}
+
+/* Dark mapping. .scheme-dark forces it (Night sections, footer). .scheme-page puts a white-island card
+   on Night back to the page scheme: white in light mode, a raised dark surface in dark mode.
+   .scheme-light always stays light (tinted rows like "your" league row). */
+.scheme-dark {
+  --color-text-primary: var(--color-dark-text-primary);
+  --color-text-secondary: var(--color-dark-text-secondary);
+  --color-text-muted: var(--color-dark-text-muted);
+  --color-text-inverse: var(--color-dark-text-inverse);
+  --color-text-link: var(--color-dark-text-link);
+  --color-surface-page: var(--color-dark-surface-page);
+  --color-surface-sunken: var(--color-dark-surface-sunken);
+  --color-surface-raised: var(--color-dark-surface-raised);
+  --color-surface-overlay: var(--color-dark-surface-overlay);
+  --color-surface-modal: var(--color-dark-surface-modal);
+  --color-border-subtle: var(--color-dark-border-subtle);
+  --color-border-strong: var(--color-dark-border-strong);
+  --color-accent-primary: var(--color-dark-accent-primary);
+  --color-accent-primary-hover: var(--color-dark-accent-primary-hover);
+  --color-accent-primary-subtle: var(--color-dark-accent-primary-subtle);
+  --color-focus-ring: var(--color-dark-focus-ring);
+  --color-state-gain-text: var(--color-dark-state-gain-text);
+  --color-state-gain-bg: var(--color-dark-state-gain-bg);
+  --color-state-loss-text: var(--color-dark-state-loss-text);
+  --color-state-loss-bg: var(--color-dark-state-loss-bg);
+  --color-state-neutral-text: var(--color-dark-state-neutral-text);
+  --color-state-neutral-bg: var(--color-dark-state-neutral-bg);
+  --color-state-pending-text: var(--color-dark-state-pending-text);
+  --color-state-pending-bg: var(--color-dark-state-pending-bg);
+  --color-state-delayed-text: var(--color-dark-state-delayed-text);
+  --color-state-delayed-bg: var(--color-dark-state-delayed-bg);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.2), 0 16px 40px rgba(0, 0, 0, 0.28);
+  color: var(--color-text-primary);
+}
+.scheme-page,
+.scheme-light {
+  --color-text-primary: #0e1016;
+  --color-text-secondary: #5b5f6e;
+  --color-text-muted: #8b8e9c;
+  --color-text-inverse: #ffffff;
+  --color-text-link: #4b3bf5;
+  --color-surface-page: #ffffff;
+  --color-surface-sunken: #f5f5f8;
+  --color-surface-raised: #ffffff;
+  --color-surface-overlay: #ffffff;
+  --color-surface-modal: #ffffff;
+  --color-border-subtle: #e3e4ea;
+  --color-border-strong: #cfd1da;
+  --color-accent-primary: #4b3bf5;
+  --color-accent-primary-hover: #3a2bd9;
+  --color-accent-primary-subtle: #eeecff;
+  --color-focus-ring: #4b3bf5;
+  --color-state-gain-text: #087540;
+  --color-state-gain-bg: #e3f5ea;
+  --color-state-loss-text: #b92f34;
+  --color-state-loss-bg: #fde8e8;
+  --color-state-neutral-text: #5b5f6e;
+  --color-state-neutral-bg: #f5f5f8;
+  --color-state-pending-text: #4b3bf5;
+  --color-state-pending-bg: #eeecff;
+  --color-state-delayed-text: #5b5f6e;
+  --color-state-delayed-bg: #ecedf2;
+  color: var(--color-text-primary);
+}
+@media (prefers-color-scheme: dark) {
+  :root,
+  .scheme-page {
+    --color-text-primary: var(--color-dark-text-primary);
+    --color-text-secondary: var(--color-dark-text-secondary);
+    --color-text-muted: var(--color-dark-text-muted);
+    --color-text-inverse: var(--color-dark-text-inverse);
+    --color-text-link: var(--color-dark-text-link);
+    --color-surface-page: var(--color-dark-surface-page);
+    --color-surface-sunken: var(--color-dark-surface-sunken);
+    --color-surface-raised: var(--color-dark-surface-raised);
+    --color-surface-overlay: var(--color-dark-surface-overlay);
+    --color-surface-modal: var(--color-dark-surface-modal);
+    --color-border-subtle: var(--color-dark-border-subtle);
+    --color-border-strong: var(--color-dark-border-strong);
+    --color-accent-primary: var(--color-dark-accent-primary);
+    --color-accent-primary-hover: var(--color-dark-accent-primary-hover);
+    --color-accent-primary-subtle: var(--color-dark-accent-primary-subtle);
+    --color-focus-ring: var(--color-dark-focus-ring);
+    --color-state-gain-text: var(--color-dark-state-gain-text);
+    --color-state-gain-bg: var(--color-dark-state-gain-bg);
+    --color-state-loss-text: var(--color-dark-state-loss-text);
+    --color-state-loss-bg: var(--color-dark-state-loss-bg);
+    --color-state-neutral-text: var(--color-dark-state-neutral-text);
+    --color-state-neutral-bg: var(--color-dark-state-neutral-bg);
+    --color-state-pending-text: var(--color-dark-state-pending-text);
+    --color-state-pending-bg: var(--color-dark-state-pending-bg);
+    --color-state-delayed-text: var(--color-dark-state-delayed-text);
+    --color-state-delayed-bg: var(--color-dark-state-delayed-bg);
+    /* No shadows in dark: elevation = surface colour + a 1px hairline. */
+    --shadow-card: 0 0 0 1px #1f2334;
+    --shadow-hover: 0 0 0 1px #262a3a;
+    --shadow-float: 0 0 0 1px #2e3346;
+    --shadow-modal: 0 0 0 1px #3a3f55;
+    --shadow-glass: 0 0 0 1px rgba(255, 255, 255, 0.08);
+    --shadow-device: 0 0 0 1px #262a3a;
+  }
+  :root {
+    /* The light hero becomes Aurora under the same grid; glass goes dark. */
+    --bg-dawn: var(--bg-aurora);
+    --grid-line: rgba(169, 159, 255, 0.07);
+    --glass-fill: rgba(21, 24, 38, 0.62);
+    --glass-line: rgba(255, 255, 255, 0.08);
+  }
+}
+
+@theme inline {
+  /* 1.6 Font families. next/font (app/fonts.ts) sets the three *-face variables on <html>. */
+  --font-display: var(--font-display-face), system-ui, sans-serif;
+  --font-body: var(--font-sans-face), system-ui, sans-serif;
+  --font-number: var(--font-num-face), system-ui, sans-serif;
+  --font-sans: var(--font-body);
+  --spacing-section: var(--section-y);
+  --spacing-gutter: var(--gutter);
+  --container-page: calc(var(--container-content) + 2 * var(--gutter));
+}
+
+/* Every number: Manrope with tabular figures (tokens.md 3). */
+@utility num {
+  font-family: var(--font-number);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+html {
+  scroll-padding-top: 96px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: var(--color-surface-page);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* Halos spill past their sections on purpose; never let them cause a sideways scroll. */
+main {
+  overflow-x: clip;
+}
+
+/* Focus ring: 2px with a 2px gap on everything focusable, light and dark. */
+:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+@layer components {
+  /* Buttons (Components 09.1): solid fills only. Pill, 48 tall (nav 44), Figtree 600 16/20, 44px minimum.
+     States: default, hover, pressed, focus (global ring), disabled. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    height: 48px;
+    padding: 0 22px;
+    border-radius: var(--radius-pill);
+    font: 600 16px/20px var(--font-body);
+    white-space: nowrap;
+    transition:
+      background-color var(--dur-press) var(--ease-settle),
+      color var(--dur-press) var(--ease-settle),
+      border-color var(--dur-press) var(--ease-settle),
+      scale var(--dur-press) var(--ease-settle),
+      translate var(--dur-quick) var(--ease-settle);
+  }
+  .btn:active:not(:disabled) {
+    scale: 0.98;
+  }
+  .btn-primary {
+    background: var(--color-accent-primary);
+    color: var(--color-paper);
+  }
+  .btn-primary:hover {
+    background: var(--color-accent-primary-hover);
+  }
+  .btn-primary:active {
+    background: var(--color-indigo-700);
+  }
+  .btn-secondary {
+    background: var(--color-surface-raised);
+    color: var(--color-text-primary);
+    border: 2px solid var(--color-text-primary);
+  }
+  .btn-secondary:hover {
+    background: var(--color-text-primary);
+    color: var(--color-text-inverse);
+  }
+  .btn-secondary:active {
+    background: var(--color-neutral-700);
+    border-color: var(--color-neutral-700);
+    color: var(--color-paper);
+  }
+  /* Ink: the Free plan's solid CTA (Patterns 10.7). Ink on light, near-white on dark. */
+  .btn-ink {
+    background: var(--color-text-primary);
+    color: var(--color-text-inverse);
+  }
+  .btn-ink:hover {
+    background: color-mix(in srgb, var(--color-text-primary) 84%, var(--color-surface-page));
+  }
+  .btn-ghost {
+    padding: 0 18px;
+    color: var(--color-text-link);
+  }
+  .btn-ghost:hover {
+    background: var(--color-accent-primary-subtle);
+  }
+  .btn-ghost:active {
+    background: var(--color-indigo-100);
+    color: var(--color-indigo-700);
+  }
+  .btn:disabled {
+    cursor: not-allowed;
+    background: var(--color-border-subtle);
+    border-color: var(--color-border-subtle);
+    color: var(--color-text-muted);
+  }
+  .btn-ghost:disabled {
+    background: none;
+  }
+
+  /* Cards: raised surface, radius 28, soft shadow (a hairline in dark). Hover lifts 2px with a deeper shadow. */
+  .card {
+    background: var(--color-surface-raised);
+    color: var(--color-text-primary);
+    border-radius: var(--radius-card-lg);
+    box-shadow: var(--shadow-card);
+    transition:
+      box-shadow var(--dur-quick) var(--ease-settle),
+      translate var(--dur-quick) var(--ease-settle);
+  }
+  .card-hover:hover {
+    box-shadow: var(--shadow-hover);
+    translate: 0 -2px;
+  }
+
+  /* Glass: hero surfaces only (nav at rest, hero product card). */
+  .glass {
+    background: var(--glass-fill, rgba(255, 255, 255, 0.58));
+    -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: blur(24px);
+    border: 1px solid var(--glass-line, rgba(255, 255, 255, 0.85));
+    border-radius: var(--radius-card-lg);
+    box-shadow: var(--shadow-glass);
+  }
+
+  /* Backgrounds. Dawn = light hero (+ straight grid; HeroGlow adds a cursor glow), Aurora = Night
+     sections, Indigo mesh = brand panels. All static. */
+  .hero-bg {
+    background-color: var(--color-surface-page);
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+      var(--bg-dawn);
+    background-size:
+      var(--grid-size) var(--grid-size),
+      var(--grid-size) var(--grid-size),
+      100% 100%,
+      100% 100%,
+      100% 100%; /* the three Dawn layers */
+  }
+  .hero-glow {
+    background: radial-gradient(480px circle at var(--mx, 50%) var(--my, 30%), rgba(203, 195, 255, 0.45), transparent 70%);
+    opacity: var(--glow, 0);
+    transition: opacity var(--dur-quick) var(--ease-settle);
+  }
+  .bg-aurora {
+    background-color: var(--color-night);
+    background-image: var(--bg-aurora);
+  }
+  .bg-indigo-mesh {
+    background-color: #3b2be0;
+    background-image: var(--bg-indigo-mesh);
+  }
+
+  /* Halo: a blurred glow ~1.3x the element, sitting ~40% low, behind it. Never on top, never animated. */
+  .halo,
+  .halo-night {
+    position: relative;
+    isolation: isolate;
+  }
+  .halo::before,
+  .halo-night::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 25% -15% -55%;
+    border-radius: 999px;
+    background-image: var(--glow-halo);
+    filter: blur(48px);
+    pointer-events: none;
+  }
+  .halo-night::before {
+    background-image: var(--glow-halo-night);
+  }
+
+  /* Edge: 2px gradient ring for the one featured card on the page. */
+  .edge {
+    border: 2px solid transparent;
+    background:
+      linear-gradient(var(--color-surface-raised), var(--color-surface-raised)) padding-box,
+      var(--grad-edge) border-box;
+    box-shadow: 0 24px 60px rgba(52, 36, 214, 0.18);
+  }
+
+  /* Gradient text: allowed once per page, one italic word in a 40px+ headline (Tide). */
+  .text-tide {
+    background-image: var(--grad-tide);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Accent icon tile: 56, radius 18, icon 26, in the job colour. Icons are masks so they take currentColor. */
+  .icon {
+    display: inline-block;
+    flex-shrink: 0;
+    background: currentColor;
+    mask: var(--icon) center / contain no-repeat;
+  }
+}
+
+/* ---------- Motion (tokens.md "Moments"). CSS only; JS just flips data attributes. ---------- */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--rise);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* 2. Hero: each line rises 24px inside a mask (700ms), 60ms stagger; sub-copy, CTA and glass card
+   follow from 600ms (400ms each), so the card has settled by 1000ms. */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.22em; /* room for italic descenders */
+  margin-bottom: -0.16em; /* net +0.06em: opens the 1.0 leading a touch */
+}
+.rise-line {
+  display: block;
+  animation: rise var(--dur-text) var(--ease-settle) both;
+  animation-delay: calc(150ms + var(--i, 0) * var(--stagger));
+}
+.rise-late {
+  animation: rise var(--dur-base) var(--ease-settle) both;
+  animation-delay: var(--delay, 600ms);
+}
+
+/* 9. Coach card: rises when it enters view; question from 120ms; chips stagger 60ms; primary waits 600ms. */
+[data-reveal="out"] {
+  opacity: 0;
+}
+[data-reveal="in"] {
+  opacity: 1;
+  animation: rise var(--dur-base) var(--ease-settle) both;
+}
+[data-reveal="in"] .reveal-question {
+  animation: rise var(--dur-text) var(--ease-settle) 120ms both;
+}
+[data-reveal="in"] .reveal-chip {
+  animation: rise var(--dur-base) var(--ease-settle) both;
+  animation-delay: calc(240ms + var(--i, 0) * var(--stagger));
+}
+[data-reveal] .coach-wait {
+  background: var(--color-border-subtle);
+  color: var(--color-text-muted);
+}
+[data-reveal="in"] .coach-wait {
+  animation: coach-ready var(--dur-quick) var(--ease-settle) 600ms both;
+}
+@keyframes coach-ready {
+  to {
+    background: var(--color-accent-primary);
+    color: var(--color-paper);
+  }
+}
+
+/* 4. Waitlist success: the button widens across the pill (240ms, move), the pill tints and the tick
+   draws (280ms), the message rises (360ms, settle). The pill keeps its size. */
+.wl-widen {
+  animation: wl-widen var(--dur-quick) var(--ease-move) both;
+}
+@keyframes wl-widen {
+  from {
+    clip-path: inset(6px 6px 6px calc(100% - 176px) round 999px);
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 999px);
+    opacity: 0;
+  }
+}
+.wl-tint {
+  animation: fade 280ms var(--ease-settle) 200ms both;
+}
+.wl-tick {
+  stroke-dasharray: 14;
+  animation: wl-tick 280ms var(--ease-settle) 240ms both;
+}
+@keyframes wl-tick {
+  from {
+    stroke-dashoffset: 14;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.wl-msg {
+  animation: rise 360ms var(--ease-settle) 320ms both;
+  --rise: 8px;
+}
+.msg-rise {
+  animation: rise 360ms var(--ease-settle) both;
+  --rise: 8px;
+}
+
+/* Logo reveal in the nav on first load: each letter rises from below its baseline inside the SVG's own
+   clip (700ms, 60ms stagger), then the coin sets into the H's cut. 1300ms total, settle ease, no bounce. */
+.logo-letter {
+  transform-box: fill-box;
+  animation: logo-rise var(--dur-text) var(--ease-settle) both;
+  animation-delay: calc(var(--i, 0) * var(--stagger));
+}
+@keyframes logo-rise {
+  from {
+    transform: translateY(115%);
+  }
+}
+.logo-coin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: logo-coin 600ms var(--ease-settle) 700ms both;
+}
+@keyframes logo-coin {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+/* Hero parallax (Parallax.tsx): each floating layer moves by its --d weight. Never more than ~14px
+   sideways; scroll lifts the near layers a little faster than the phone. */
+.depth {
+  translate: calc(var(--px, 0) * var(--d, 1) * 14px) calc(var(--py, 0) * var(--d, 1) * 10px - var(--sy, 0) * var(--d, 1) * 0.06px);
+  transition: translate var(--dur-base) var(--ease-settle);
+}
+
+/* Reduced motion: everything becomes a 120ms opacity fade. No rises, no count-up, no magnet. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 120ms !important;
+    scroll-behavior: auto !important;
+  }
+  .rise-line,
+  .rise-late,
+  [data-reveal="in"],
+  [data-reveal="in"] .reveal-question,
+  [data-reveal="in"] .reveal-chip,
+  .wl-tint,
+  .wl-msg,
+  .logo-letter,
+  .logo-coin,
+  .msg-rise {
+    animation: fade 120ms linear both !important;
+  }
+  .wl-widen {
+    display: none;
+  }
+  .wl-tick {
+    animation: none;
+  }
+  .card-hover:hover {
+    translate: none;
+  }
+  .depth {
+    translate: none;
+  }
+}
